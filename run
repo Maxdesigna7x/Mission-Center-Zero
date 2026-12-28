@@ -1,0 +1,8 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+exe=target/release/mission-center-zero
+if [[ ! -x "$exe" || ! -x target/release/zero-icons || -n $(find Cargo.toml Cargo.lock src assets icons -newer "$exe" -print -quit) ]]; then
+  tools/build
+fi
+exec "$exe" "$@"

@@ -1,0 +1,15 @@
+/build/
+/target/
+/dist/
+/results/
+__pycache__/
+# Local comparison tools for the separate experimental workspace
+/tools/bench
+/tools/compact
+/tools/compare.py
+/tools/count_frames.py
+/tools/eco
+/tools/eco.py
+/tools/frames
+/tools/verify.py
+/tools/verify_eco.py

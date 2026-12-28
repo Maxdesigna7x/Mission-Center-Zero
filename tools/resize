@@ -1,0 +1,9 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+mkdir -p build
+exec 9>../.bench.lock
+flock 9
+cargo build --offline --locked --release
+python3 tools/test_wayland.py
+tools/desktop python3 tools/test_resize.py

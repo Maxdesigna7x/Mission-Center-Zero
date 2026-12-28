@@ -1,0 +1,17 @@
+#!/bin/bash
+# Private compositor, leaving the current session and its preferences alone.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+mkdir -p build
+tmpdir=$(mktemp -d "$PWD/build/display.XXXXXXXX")
+trap 'rmdir "$tmpdir" 2>/dev/null || true' EXIT
+# Preserve the desktop's icon theme while isolating the app preferences.
+if [[ -z ${ZERO_ICON_THEME:-} ]] && command -v gsettings >/dev/null; then
+  ZERO_ICON_THEME=$(gsettings get org.gnome.desktop.interface icon-theme | tr -d "'" || true)
+  export ZERO_ICON_THEME
+fi
+export XDG_CONFIG_HOME=$tmpdir GSK_RENDERER=cairo GDK_BACKEND=wayland
+export GTK_A11Y=none GIO_USE_VFS=local GSETTINGS_BACKEND=memory
+unset WAYLAND_SOCKET
+display=mc-zero-$$
+dbus-run-session -- mutter --headless --wayland --no-x11 --virtual-monitor 1600x1100@60 --wayland-display "$display" -- env WAYLAND_DISPLAY="$display" "$@"

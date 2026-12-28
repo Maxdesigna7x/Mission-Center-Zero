@@ -1,0 +1,8 @@
+#!/bin/bash
+set -euo pipefail
+for i in 0 1 2 3; do
+  args=(--tab "$i")
+  if [[ "$i" == 3 ]]; then args=(--edit --device 1); fi
+  target/release/mission-center-zero "${args[@]}" --preview "build/zero$i.ppm"
+  ffmpeg -v error -y -i "build/zero$i.ppm" -frames:v 1 "build/zero$i.png"
+done

@@ -1,0 +1,17 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+exec 9>../.bench.lock
+flock 9
+cargo fmt --all --check
+python3 tools/test_surface.py
+cargo test --locked --offline
+cargo build --release --locked --offline
+mkdir -p build
+python3 tools/test_wayland.py
+tools/desktop bash -ec '
+  cargo test --offline --locked live_renderer -- --ignored
+  target/release/mission-center-zero --check
+  target/release/mission-center-zero --full --check
+  python3 tools/test_resize.py
+'

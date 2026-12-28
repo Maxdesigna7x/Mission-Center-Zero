@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+app=mission-center-zero
+version=$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -1)
+base="$app-v$version-linux-$(uname -m)"
+mkdir -p dist
+stage=$(mktemp -d dist/.package-XXXXXXXX)
+trap 'rm -rf -- "$stage"' EXIT
+mkdir "$stage/$base"
+install -m755 target/release/{"$app",zero-icons} install.sh "$stage/$base/"
+install -m644 COPYING README.md "$app.svg" "$stage/$base/"
+tar -C "$stage" --owner=0 --group=0 -czf "dist/$base.tar.gz" "$base"
+(cd dist && sha256sum "$base.tar.gz" > "$base.tar.gz.sha256")
