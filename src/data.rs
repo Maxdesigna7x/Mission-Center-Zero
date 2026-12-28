@@ -104,7 +104,10 @@ impl Sensors {
                 sum += v
             }
         }
-        (n > 0).then(|| sum as f64 / n as f64 / 1e6)
+        if n == 0 {
+            return None;
+        }
+        Some(sum as f64 / n as f64 / 1e6)
     }
 }
 fn memory(s: &str) -> [u64; 4] {
