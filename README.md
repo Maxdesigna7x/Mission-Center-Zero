@@ -4,6 +4,8 @@
 
 Monitor de recursos para Linux y Wayland, escrito en Rust. Muestra la actividad del equipo, agrupa los procesos por aplicación y permite consultar y gestionar servicios de systemd. Conserva el diseño oscuro de [Mission Center Randy Lite](https://github.com/Maxdesigna7x/Mission-Center-Randy-Lite) con un motor de dibujo propio.
 
+![Mission Center Zero con el uso de cada procesador lógico durante el último minuto](capturas/rendimiento.png)
+
 ## Instalar la versión compilada
 
 Descarga el archivo para Linux x86-64 y su suma SHA-256 desde [Releases](https://github.com/Maxdesigna7x/Mission-Center-Zero/releases/latest). Abre una terminal en la carpeta de descarga y ejecuta estos comandos para la versión 0.1.0.
